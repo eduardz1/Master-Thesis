@@ -7,7 +7,9 @@
 #import "../resources/graphs/anotinv_loop_order.typ": anotinv_diagrams
 #import "@preview/algorithmic:1.0.3"
 #import algorithmic: algorithm-figure
-#import "../resources/algorithms/build_volume_integrals.typ": build-volume-integrals
+#import "../resources/algorithms/build_volume_integrals.typ": (
+  build-volume-integrals,
+)
 #import "../resources/tables/clusters.typ": clusters
 #import "../resources/tables/cache_branch_misses.typ": (
   cache-branch-misses-table-figure,
@@ -20,7 +22,9 @@
 
 #let flo(term, color: red) = text(color, [Flo: #term])
 
-#heading(level: 1, context if state("in-outline").get() [Evaluation of the Performance Improvements] else [Evaluation of the Performance Improvements in the Proposed Changes]) <evaluation-of-changes>
+#heading(level: 1, context if state(
+  "in-outline",
+).get() [Evaluation of the Performance Improvements] else [Evaluation of the Performance Improvements in the Proposed Changes]) <evaluation-of-changes>
 
 In this section we will analyze the difference in performance resulting from the proposed changes, in particular, in @quad-bench we will talk about some first analysis on the changes proposed in @computing-quad-int. In @inv-cache-bench we will explore the effects that removing matrix inversion and improving the cache locality have on an elastic 2D case, changes that where proposed in @red-mat-inv, @stiffness-matrix and @improv-cache-locality. In @cudss-vs-mumps we will compare two different sparse solvers to see if and how much could @GPU acceleration impact the solving times for the @HDG system.
 
@@ -34,7 +38,7 @@ For the experiments that only compare different @CPU#[-only] implementations, th
 
 == First Benchmarks with NVFortran <quad-bench>
 
-As previously mentioned in @computing-quad-int, the @GPU code to accelerate the routines that build the matrices necessary for the @HDG linear system are not yet ready for production so evaluation was done using synthetic data. In particular, we will analyze the routine responsible for building the values of matrix $AA_e$, here we found that the computations of $-angle.l i omega kappa^(-1) phi_i | phi_j angle.r_K_e$, $-angle.l i omega rho phi_i | phi_j angle.r_K_e$, and $angle.l partial_(bold(x)) phi_i | phi_j angle.r_K_e$  are especially expensive. The summary of the algorithm in pseudocode is presented in @hdg-build-quadrature-pseudo (note that the Fortran code includes more steps) where we use the quadrature rules (see @gauss-leg) to compute the inner products. Here we see how the loop over all cells of the mesh $cal(T)$ we saw in @forward-problem is moved inside what we called the #smallcaps[BuildTensors] routine. Here we can see that, by isolating three explicit reductions, denoted by the symbol $plus.circle$, we can map them to an optimized parallel CUDA reduction automatically with NVIDIA's compiler. Furthermore, localizing the loop over all cells enables us to offload this entire computation to a CUDA kernel efficiently. A summary of the configuration used can be seen in @config-bench, the size of the arrays used in this configuration are similar in magnitude to the ones we find in real use cases with the values generated randomly.
+As previously mentioned in @computing-quad-int, the @GPU code to accelerate the routines that build the matrices necessary for the @HDG linear system are not yet ready for production so evaluation was done using synthetic data. In particular, we will analyze the routine responsible for building the values of matrix $AA_e$, here we found that the computations of $-chevron.l i omega kappa^(-1) phi_i | phi_j chevron.r_K_e$, $-chevron.l i omega rho phi_i | phi_j chevron.r_K_e$, and $chevron.l partial_(bold(x)) phi_i | phi_j chevron.r_K_e$  are especially expensive. The summary of the algorithm in pseudocode is presented in @hdg-build-quadrature-pseudo (note that the Fortran code includes more steps) where we use the quadrature rules (see @gauss-leg) to compute the inner products. Here we see how the loop over all cells of the mesh $cal(T)$ we saw in @forward-problem is moved inside what we called the #smallcaps[BuildTensors] routine. Here we can see that, by isolating three explicit reductions, denoted by the symbol $plus.o.big$, we can map them to an optimized parallel CUDA reduction automatically with NVIDIA's compiler. Furthermore, localizing the loop over all cells enables us to offload this entire computation to a CUDA kernel efficiently. A summary of the configuration used can be seen in @config-bench, the size of the arrays used in this configuration are similar in magnitude to the ones we find in real use cases with the values generated randomly.
 
 #figure(
   synthetic-data-table(),

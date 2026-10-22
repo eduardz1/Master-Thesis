@@ -1,6 +1,6 @@
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 #import "@preview/cetz:0.4.0"
-#import "@local/ensimag-nificent-thesis:0.1.0": balance
+#import "../../template/src/lib.typ": balance
 #import "@preview/lilaq:0.4.0" as lq
 #import "@preview/touying:0.6.1": pause, touying-reducer
 

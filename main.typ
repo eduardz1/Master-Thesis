@@ -1,4 +1,4 @@
-#import "@local/ensimag-nificent-thesis:0.1.0": load-bibliography, template
+#import "template/src/lib.typ": split-bibliography, template
 #import "abstract.typ": abstract-en, abstract-fr
 #import "acknowledgements.typ": acknowledgements
 
@@ -15,7 +15,7 @@
   ),
   abstract: (en: abstract-en, fr: abstract-fr),
   acknowledgements: acknowledgements,
-  bib-func: load-bibliography(read("works.yaml", encoding: none)),
+  bibliographies: split-bibliography(yaml("works.yaml"), prefix: "x-"),
   list-of-figures: true,
   list-of-listings: true,
   list-of-tables: true,

@@ -9,7 +9,7 @@
   forward-acoustic-problem-alg,
 )
 #import "@preview/algorithmic:1.0.3"
-#import "@local/ensimag-nificent-thesis:0.1.0": balance
+#import "../template/src/lib.typ": balance
 #import algorithmic: algorithm-figure
 
 #let mark1 = markul
@@ -164,20 +164,20 @@ In this system our unknowns are grouped inside the tensors $U_e$ and $Lambda$. T
 
 $
   AA_e & = mat(
-    - angle.l i omega kappa^(-1) phi_i | phi_j angle.r_K_e + tau angle.l phi_i | phi_j angle.r_(partial K_e), angle.l partial_x phi_i | phi_j angle.r_K_e, angle.l partial_y phi_i | phi_j angle.r_K_e;
-    - angle.l phi_i | partial_x phi_j angle.r_K_e, - angle.l i omega rho phi_i | phi_j angle.r, 0;
-    - angle.l phi_i | partial_y phi_j angle.r_K_e, 0, - angle.l i omega rho phi_i | phi_j angle.r_K_e
+    - chevron.l i omega kappa^(-1) phi_i | phi_j chevron.r_K_e + tau chevron.l phi_i | phi_j chevron.r_(partial K_e), chevron.l partial_x phi_i | phi_j chevron.r_K_e, chevron.l partial_y phi_i | phi_j chevron.r_K_e;
+    - chevron.l phi_i | partial_x phi_j chevron.r_K_e, - chevron.l i omega rho phi_i | phi_j chevron.r, 0;
+    - chevron.l phi_i | partial_y phi_j chevron.r_K_e, 0, - chevron.l i omega rho phi_i | phi_j chevron.r_K_e
   ), \
   CC_e & = mat(
-    - tau angle.l xi_k | phi_j angle.r_(cal(f)_1), - tau angle.l xi_k | phi_j angle.r_(cal(f)_2), - tau angle.l xi_k | phi_j angle.r_(cal(f)_3);
-    angle.l xi_k | phi_j nu_x angle.r_(cal(f)_1), angle.l xi_k | phi_j nu_x angle.r_(cal(f)_2), angle.l xi_k | phi_j nu_x angle.r_(cal(f)_3);
-    angle.l xi_k | phi_j nu_y angle.r_(cal(f)_1), angle.l xi_k | phi_j nu_y angle.r_(cal(f)_2), angle.l xi_k | phi_j nu_y angle.r_(cal(f)_3)
+    - tau chevron.l xi_k | phi_j chevron.r_(cal(f)_1), - tau chevron.l xi_k | phi_j chevron.r_(cal(f)_2), - tau chevron.l xi_k | phi_j chevron.r_(cal(f)_3);
+    chevron.l xi_k | phi_j nu_x chevron.r_(cal(f)_1), chevron.l xi_k | phi_j nu_x chevron.r_(cal(f)_2), chevron.l xi_k | phi_j nu_x chevron.r_(cal(f)_3);
+    chevron.l xi_k | phi_j nu_y chevron.r_(cal(f)_1), chevron.l xi_k | phi_j nu_y chevron.r_(cal(f)_2), chevron.l xi_k | phi_j nu_y chevron.r_(cal(f)_3)
   ), \
   U_e & = mat("p"_1^((e)), "p"_2^((e)), ..., "p"_(N_"dof")^((e))^((e)), "v"_(x, 1)^((e)), ..., "v"_(y, N_"dof"^((e)))^((e)))^TT, \
   Lambda & = mat(lambda_1^((cal(f_1))), lambda_2^((cal(f_1))), ..., lambda^(cal(f)_N_Sigma)_(hat(N)_"dof"^((cal(f)_k))))^TT = mat(lambda_1, lambda_2, ..., lambda_(hat(N)_"dof"^Sigma))^TT.
 $ <matrices-hdg>
 
-Here the symbol $angle.l dot | dot angle.r$ denotes the inner product $angle.l phi_1 | phi_2 angle.r_K_e = integral_K_e phi_1 macron(phi_2) d K_e$. The index $i$ represents the rows while the index $j$ the columns and their values range from $1$ to $N_"dof"^((e))$. These integrals in particular will be computed using Gaussian quadrature rules @x-GaussQuad, where integrals are approximated as
+Here the symbol $chevron.l dot | dot chevron.r$ denotes the inner product $chevron.l phi_1 | phi_2 chevron.r_K_e = integral_K_e phi_1 macron(phi_2) d K_e$. The index $i$ represents the rows while the index $j$ the columns and their values range from $1$ to $N_"dof"^((e))$. These integrals in particular will be computed using Gaussian quadrature rules @x-GaussQuad, where integrals are approximated as
 
 $
   integral f(x) d x approx sum^n_(i = 1) w_i f(x_i),
