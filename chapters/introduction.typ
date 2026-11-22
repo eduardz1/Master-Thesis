@@ -19,7 +19,7 @@ After first familiarizing ourselves with the technologies used in this library a
 
 Some of the changes include the reordering and simplification of loops to improve cache locality and the general replacement of the solving strategy for dense linear system of the form $A X = B$ from their $A^(-1)$ formulation to a direct solution using $L U$ factorization and optimized @LAPACK routines; these changes results in up to a $2 times$ improvement in the program runtime.
 
-A @GPU accelerated solver @x-cuDSSDocs for sparse linear system has been explored as alternative to the current one @x-MUMPS,  which does deliver at least a $3 times$ improvement on the execution time of the sparse solver routines in double precision. A C++ interface for this @GPU accelerated sparse solver released recently by NVIDIA, cuDSS, is included in this work.
+We integrated NVIDIA's @GPU#[-accelerated] sparse solver cuDSS @x-cuDSSDocs through a C++ interface and compared it with @MUMPS @x-MUMPS. In the double-precision 3D benchmark, cuDSS sped up the sparse solver routines by 2.88#sym.times relative to the fastest tested @MUMPS configuration and by 4.40#sym.times with both solvers using one @MPI process and 32 OpenMP threads.
 
 Finally, direct offloading of certain operations in @HAWEN:short on @GPU does seem to offer promising results, especially in single precision, with improvements in localized routines ranging for $6 times$ to $27 times$ when compared to our CPU baseline on the cluster. Our work in this area helped uncover some bugs in the compiler itself which were isolated and reported accordingly. Further work is required for a production ready solution.
 

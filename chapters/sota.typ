@@ -159,7 +159,7 @@ In this system our unknowns are grouped inside the tensors $U_e$ and $Lambda$. T
 $
   AA_e & = mat(
     - chevron.l i omega kappa^(-1) phi_i | phi_j chevron.r_K_e + tau chevron.l phi_i | phi_j chevron.r_(partial K_e), chevron.l partial_x phi_i | phi_j chevron.r_K_e, chevron.l partial_y phi_i | phi_j chevron.r_K_e;
-    - chevron.l phi_i | partial_x phi_j chevron.r_K_e, - chevron.l i omega rho phi_i | phi_j chevron.r, 0;
+    - chevron.l phi_i | partial_x phi_j chevron.r_K_e, - chevron.l i omega rho phi_i | phi_j chevron.r_K_e, 0;
     - chevron.l phi_i | partial_y phi_j chevron.r_K_e, 0, - chevron.l i omega rho phi_i | phi_j chevron.r_K_e
   ), \
   CC_e & = mat(
@@ -167,7 +167,7 @@ $
     chevron.l xi_k | phi_j nu_x chevron.r_(cal(f)_1), chevron.l xi_k | phi_j nu_x chevron.r_(cal(f)_2), chevron.l xi_k | phi_j nu_x chevron.r_(cal(f)_3);
     chevron.l xi_k | phi_j nu_y chevron.r_(cal(f)_1), chevron.l xi_k | phi_j nu_y chevron.r_(cal(f)_2), chevron.l xi_k | phi_j nu_y chevron.r_(cal(f)_3)
   ), \
-  U_e & = mat("p"_1^((e)), "p"_2^((e)), ..., "p"_(N_"dof")^((e))^((e)), "v"_(x, 1)^((e)), ..., "v"_(y, N_"dof"^((e)))^((e)))^TT, \
+  U_e & = mat("p"_1^((e)), "p"_2^((e)), ..., "p"_(N_"dof"^((e)))^((e)), "v"_(x, 1)^((e)), ..., "v"_(y, N_"dof"^((e)))^((e)))^TT, \
   Lambda & = mat(lambda_1^((cal(f_1))), lambda_2^((cal(f_1))), ..., lambda^(cal(f)_N_Sigma)_(hat(N)_"dof"^((cal(f)_k))))^TT = mat(lambda_1, lambda_2, ..., lambda_(hat(N)_"dof"^Sigma))^TT.
 $ <matrices-hdg>
 
