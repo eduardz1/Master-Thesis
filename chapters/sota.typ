@@ -4,22 +4,12 @@
 #import "@preview/lilaq:0.4.0" as lq
 #import "../resources/graphs/fem_dg_hdg.typ": fem-dg-hdg-graph
 #import "@preview/physica:0.9.5": *
-#import "@preview/mannot:0.3.0": markhl, markul
 #import "../resources/algorithms/forward_acoustic_problem.typ": (
   forward-acoustic-problem-alg,
 )
 #import "@preview/algorithmic:1.0.3"
 #import "../template/src/lib.typ": balance
 #import algorithmic: algorithm-figure
-
-#let mark1 = markul
-#let mark2 = (body, ..args) => markul(
-  markul(body, stroke: .3pt, ..args),
-  stroke: .3pt,
-  outset: (
-    bottom: -.1pt,
-  ),
-)
 
 #let flo(term, color: red) = {
   text(color, [Flo: #term])
@@ -41,7 +31,8 @@ In the inverse problem, waves are measured at the receiver and are used to chara
   placement: top,
   hawen-schema(),
   kind: image,
-  caption: [Schematic representation of the @HAWEN:short pipeline. In #mark2[yellow] it's highlighted the *forward problem* and in #underline(stroke: (dash: "dashed"))[blue] the optimizations steps necessary for the *inverse problem*. Note that our use case of the software is solving the *forward problem* only.]
+  alt: "An initial model of the medium feeds the forward wave simulation. In the inverse loop, simulated and measured data are compared, the misfit drives optimization, and the updated model feeds the next simulation.",
+  caption: [The @HAWEN:short pipeline. The *forward simulation* is in the orange box with a double border. The dashed blue boxes show the steps of the *inverse problem*. This work covers only the forward problem.]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }
     },
@@ -63,7 +54,9 @@ Some specific configurations also highlight other inefficiencies in the code. Fo
 
 #figure(
   placement: top,
-  image("../resources/imgs/global-earth_simu.png"),
+  image("../resources/imgs/global-earth_simu.png",
+    alt: "Two views of a spherical Earth simulation show the interior wave field on a cutaway and the field over the outer surface.",
+  ),
   caption: [Propagation of elastic waves in the Earth in three-dimensions, using the @PREM:short Earth models for P- and S-wave speeds, density, and quality factors. The system is comprised of 30 millions of unknowns and used 2.7TB for the matrix factorization. The total computational time was 18 minutes on 1260 cores (90 @MPI:short processes and 14 threads for each process). Courtesy of Florian Faucher.]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }
@@ -112,6 +105,7 @@ $
 #figure(
   placement: top,
   fem-dg-hdg-graph(),
+  alt: "Three drawings of the same pair of triangles compare the degrees of freedom. FEM shares nodes on the common edge, DG gives each triangle its own nodes, and HDG couples the elements using trace unknowns on the edges.",
   caption: [Comparison of degrees of freedom in a mesh with the @FEM:short method, @DG:short and @HDG:short using the Lagrange basis function of order 4 for interpolation. In this case, we see that, by using only the degrees of freedom of the faces, we reduce the number of unknowns from, 30 #sym.arrow 25; the higher the polynomial order, the greater the benefit from the @HDG:short formulation.]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }

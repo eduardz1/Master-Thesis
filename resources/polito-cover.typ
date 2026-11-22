@@ -18,7 +18,7 @@
   set par(justify: false, first-line-indent: 0pt, leading: 0.65em)
   set align(center)
 
-  image("imgs/polito.png", width: 75mm)
+  image("imgs/polito.png", width: 75mm, alt: "Politecnico di Torino seal")
   v(1fr)
   text(1.5em)[Politecnico di Torino]
   v(1fr)
@@ -51,9 +51,9 @@
   grid(
     columns: (1fr, 1fr, 1fr),
     align: center + horizon,
-    image("../template/src/assets/inp-logo.svg", height: 19mm),
-    image("../template/src/assets/uga-logo.svg", height: 19mm),
-    image("imgs/inria-logo.svg", width: 32mm),
+    image("../template/src/assets/inp-logo.svg", height: 19mm, alt: "Grenoble INP logo"),
+    image("../template/src/assets/uga-logo.svg", height: 19mm, alt: "Université Grenoble Alpes logo"),
+    image("imgs/inria-logo.svg", width: 32mm, alt: "Inria logo"),
   )
 
   // Preserve the original cover's following blank verso and page positions.

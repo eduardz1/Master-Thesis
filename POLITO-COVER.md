@@ -4,7 +4,8 @@ Build the separate version with Typst 0.15.1:
 
 ```sh
 mkdir -p output/pdf
-typst compile --pdf-standard a-2b main_polito.typ output/pdf/main_polito.pdf
+typst compile --pdf-standard a-2a main_polito.typ output/pdf/main_polito_pdfa-2a.pdf
+verapdf --flavour 2a output/pdf/main_polito_pdfa-2a.pdf
 ```
 
 `main.typ` remains the original Grenoble version. `main_polito.typ` uses the
@@ -12,9 +13,9 @@ same chapters, abstracts, acknowledgements, bibliography, and glossary, with
 the cover renderer in `resources/polito-cover.typ`. The template accepts an
 optional `cover-renderer` argument and retains its original cover by default.
 
-The alternative entry point keeps the existing title, candidate, specialization,
-supervisors, and September 2025 defense date. Its academic year is set to
-2024/2025 in `main_polito.typ`; edit these cover details there as needed.
+The alternative entry point sets the title, candidate, specialization,
+supervisors, December 2026 defense date, and 2025/2026 academic year in
+`main_polito.typ`.
 If thesis metadata or the chapter list changes, update both entry points.
 
 The cover layout is inspired by Giacomo Bertelli's

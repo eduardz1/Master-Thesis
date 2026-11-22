@@ -89,7 +89,9 @@ Interestingly, we notice that the configuration `p2-9`, which has degrees of fre
 
 #figure(
   placement: top,
-  image("../resources/imgs/2D_Marmousi2_benchmark.svg"),
+  image("../resources/imgs/2D_Marmousi2_benchmark.svg",
+    alt: "Three depth sections show the layered Marmousi2 model, the magnitude of the simulated displacement, and its real part. The real part reveals alternating bands along the wavefronts.",
+  ),
   caption: [2D elastic Marmousi2 model used as a benchmark (top image) with the computed wave field. The middle image represent the absolute displacement in meters of the elastic waves, the bottom the real part of the displacement.]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }
@@ -108,6 +110,7 @@ Interestingly, we notice that the configuration `p2-9`, which has degrees of fre
 #figure(
   kind: image,
   anotinv_diagrams(mesh: "mesh100k", additional_plots: none, height: 14.1cm),
+  alt: "Box plots compare four implementations across polynomial orders and a mixed-order case. Matrix creation time rises with order. In the mixed p2–9 case, removing the inversions reduces the median from about 220 to about 110 seconds.",
   caption: [Comparison of matrix creation time for the 2D elastic benchmark with different configurations of the 100k mesh. The benchmarks where run with a configuration of 6 @MPI:short processes and 8 OpenMP threads per process on the Suroit node. The $circle.small$ represents the outliers in the boxplot, the boxes and whiskers represent the percentiles, and the line in the middle the median.]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }
@@ -118,7 +121,9 @@ Interestingly, we notice that the configuration `p2-9`, which has degrees of fre
 
 #figure(
   placement: top,
-  image("../resources/imgs/3D_homogeneous_benchmark.svg"),
+  image("../resources/imgs/3D_homogeneous_benchmark.svg",
+    alt: "Two slices of the real-valued wave field through the homogeneous cube. The XY slice shows nearly vertical bands, while the XZ slice shows diagonal bands of alternating sign.",
+  ),
   caption: [3D wave field results for a cube of $2 times 2 times 2$ meters with homogeneous wave speed and frequency of #mHz[2]]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }
@@ -134,6 +139,7 @@ As we can see in @solver-times, the total time spent in sparse solver routines f
 #figure(
   placement: top,
   cudss-v-mumps(height: 7cm),
+  alt: "Stacked bars compare analysis, factorization, and solve times. The cuDSS run takes about 13 seconds, versus about 37 seconds for the fastest MUMPS run with 8 MPI processes and 4 OpenMP threads. Factorization accounts for most of the fastest MUMPS run.",
   caption: [Comparison between cuDSS and @MUMPS:short of time spent in sparse solver routines during the execution of the 3D benchmark on the Sirocco node with different @MPI:short Processes (P) and OpenMP Threads (T) configurations. The cuDSS configuration was allocated 1 NVIDIA A100.]
     + context {
       if not state("in-outline").get() { linebreak(justify: true) }

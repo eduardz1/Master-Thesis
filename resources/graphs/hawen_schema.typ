@@ -7,7 +7,7 @@
 #let hawen-schema(presentation: false) = {
   let colors = lq.color.map.okabe-ito
   let blue = colors.at(0)
-  let yellow = colors.at(5)
+  let orange = colors.at(5)
   let grey = colors.at(2)
   set text(fill: white)
   set text(weight: "bold") if not presentation
@@ -32,7 +32,7 @@
         balance[Simulation of the wave propagation using the given properties of the medium],
       ),
       width: boxes-width,
-      fill: yellow,
+      fill: orange,
       extrude: (0, if presentation { 0 } else { -3 }),
       stroke: stroke-size + white,
     ),
