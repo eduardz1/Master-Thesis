@@ -18,7 +18,7 @@
     show lq.selector(lq.label): set align(top + right)
 
     lq.diagram(
-      ylabel: [Time in seconds],
+      ylabel: [Time in seconds _(assembly only)_],
       width: width,
       height: height,
       ylim: (0, auto),

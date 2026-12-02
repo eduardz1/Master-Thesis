@@ -1,6 +1,6 @@
 #import "@preview/cetz:0.4.0"
 #import "@preview/lilaq:0.4.0" as lq
-#import "@preview/touying:0.6.1": pause, touying-reducer
+#import "@preview/touying:0.8.0": pause, touying-reducer
 
 #let fem-dg-hdg-graph(len: 2cm, stroke-width: .7pt, presentation: false) = {
   let cetz-canvas = if presentation {

@@ -1,4 +1,4 @@
-#import "@preview/touying:0.6.1": *
+#import "@preview/touying:0.8.0": *
 #import themes.dewdrop: *
 #import "resources/graphs/fem_dg_hdg.typ": fem-dg-hdg-graph
 #import "@preview/codly:1.3.0": *
@@ -72,8 +72,9 @@
   cover: fletcher.hide,
 )
 
-#set text(font: "Atkinson Hyperlegible")
+#set text(font: "Lato", top-edge: "x-height", bottom-edge: "baseline")
 #show math.equation: set text(font: "Lete Sans Math")
+
 // #set text(hyphenate: false)
 
 // #set strong(delta: 100)
@@ -93,12 +94,22 @@
     display-subsection: false,
     short-heading: true,
   ),
+  subslide-preamble: self => block(text(
+    1.2em,
+    weight: "bold",
+    fill: self.colors.primary,
+    utils.display-current-heading(depth: self.slide-level),
+  )),
   config-common(
     new-section-slide-fn: new-section-slide.with(depth: 1),
-    show-bibliography-as-footnote: {
-      set text(.5em)
-      bibliography(title: none, "works.yaml")
+    enable-pdfpc: false,
+    show-bibliography-as-footnote: true,
+    footnote-style: it => {
+      show super: set super(typographic: false, baseline: -0.3em, size: 0.7em)
+      it
     },
+    // These figures are unnumbered, so Touying need not rewind their counters.
+    default-frozen-counters: (counter(heading), counter(math.equation)),
     preamble: {
       codly(
         breakable: true,
@@ -114,8 +125,8 @@
     title: [Performance Analysis and CUDA Acceleration \ of the Open Source Software "HAWEN"],
     subtitle: [Master thesis project at INRIA],
     author: [Eduard Antonovic Occhipinti],
-    date: datetime.today(),
-    institution: [Université Grenoble Alpes],
+    date: datetime(year: 2026, month: 12, day: 1),
+    institution: [INRIA #sym.dot.c INP -- UGA #sym.dot.c PoliTO],
   ),
 )
 
@@ -128,12 +139,15 @@
 
 // #set heading(numbering: numbly("{1}.", default: "1.1"))
 
-#show footnote.entry: set text(size: .8em)
+#set bibliography(style: "ieee")
+#show footnote.entry: set text(size: 0.8em)
 #set figure(supplement: none)
 
-#let hide-appendinx = true
-
-#title-slide()
+// Register one bibliography for the citation footnotes, without taking up slide space.
+#title-slide(config: config-page(background: hide(bibliography(
+  "works.yaml",
+  title: none,
+))))
 
 // #outline-slide(depth: 1)
 
@@ -144,9 +158,6 @@
 = Introduction
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
   - Internship conducted at *MAKUTU* team
     - INRIA Centre at the University of Bordeaux, located at the University of Pau #pause
 
@@ -173,8 +184,8 @@
         ),
       ),
       caption: [#text(
-          fill: gray,
-        )[Images courtesy of https://team.inria.fr/makutu/]],
+        fill: gray,
+      )[Images courtesy of https://team.inria.fr/makutu/]],
     )
 
   // Makutu builds advanced mathematical models and computational frameworks for the reconstruction of complex media that are crossed by mechanical or electromagnetic waves. The team is particularly interested in discontinuous finite element methods, spectral elements and high-order time schemes, each of which is relevant to solving wave equations. These numerical methods are eventually hybridized with machine learning techniques. Reconstruction is via inverse problem solving, and Makutu is heavily invested in full waveform inversion, which is a high-definition imaging method widely used in geophysics.
@@ -187,10 +198,6 @@
 // In this context, the HAWEN software was developed. HAWEN is a tool used to solve wave equations in the frequency domain and compute the solution of both the forward problem, meaning the simulation of the propagation of waves through a medium, and the inverse problem, meaning the reconstruction of the properties of a non-directly accessible medium.
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   Open source software, written in modern Fortran, developed by Florian Faucher@HAWEN@FloPhD.
 
   - Used to solve both the _forward_ and _inverse_ problem in the frequency domain #pause
@@ -207,10 +214,6 @@
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #figure(
     image(height: 64%, "resources/imgs/global-earth_simu.png"),
     caption: [
@@ -222,15 +225,12 @@
 == Galerkin Methods
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #set text(size: .8em)
 
   // FLO: *ADD A SENTENCE TO PRESENT or DESCRIBE THE FIGURE*
   #align(center + horizon)[
     #figure(
+      caption: none,
       fem-dg-hdg-graph(len: 4.5cm, stroke-width: 2pt, presentation: true),
     )
   ]
@@ -245,10 +245,6 @@
 == HDG for Wave Modelling
 
 #slide(repeat: 2, self => [
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   // FLO: *WHY ACOUSTIC?*
 
   #grid(columns: 2, column-gutter: 4em)[
@@ -266,12 +262,12 @@
     }][
     #set text(size: .76em)
     #alternatives[#forward-acoustic-problem-alg(
-        presentation: true,
-        highlight-tensors: false,
-      )][#forward-acoustic-problem-alg(
-        highlight-tensors: true,
-        presentation: true,
-      )]]
+      presentation: true,
+      highlight-tensors: false,
+    )][#forward-acoustic-problem-alg(
+      highlight-tensors: true,
+      presentation: true,
+    )]]
 
   #speaker-note[
     - DISCRETE
@@ -283,10 +279,6 @@
 == MPI & OpenMP
 
 #slide(repeat: 2, self => [
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #set align(horizon)
   #{
     set align(bottom)
@@ -298,11 +290,11 @@
           #set text(fill: gray)
           Distributed memory paradigm],
       )][#uncover("2")[#figure(
-          shared-memory(presentation: true),
-          caption: [
-            #set text(fill: gray)
-            Shared-memory paradigm],
-        )]]
+      shared-memory(presentation: true),
+      caption: [
+        #set text(fill: gray)
+        Shared-memory paradigm],
+    )]]
   }
 
   #grid(columns: 2, column-gutter: 6.3em, inset: (bottom: 2em))[
@@ -332,12 +324,9 @@
 
 #slide[
   #set align(horizon)
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #set text(size: .6em)
   #figure(
+    caption: none,
     cpu-v-gpu-arch(presentation: true, scale-axis: 170%),
   )
 
@@ -349,64 +338,19 @@
 
 = Contributions
 
-== Preliminary Work
-
-#slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
-  #grid(
-    columns: 2,
-    column-gutter: 1em,
-    [#figure(
-        supplement: none,
-        numbering: none,
-        image("resources/imgs/icons/cmake.png"),
-        caption: [#set text(size: .9em, fill: gray)
-          Image courtesy of \ https://earthly.dev/blog/cmake-vs-make-diff/],
-      )],
-    [
-      === CMake
-      // - Modernizing HAWEN's build system #pause
-      // - Simplified to a single library #pause
-      - Fixes for *parallel compilation*, simplified the software to a single library #pause
-      // - Integration with *Ninja* and *Ccache* #pause
-      - *Declarative dependency management*
-        - Explicit tested dependency versions
-        - Ensuring build reproducibility
-        - Better portability #pause // with fetch content
-
-      === Others
-
-      // - Integrated a *Unit Testing* framework #pause
-      - Fixes for non-standard precision kinds #pause // to ensure compatibility acrosso compilers
-      - *Eliminating string operations* (`trim`, `adjustl`, `select("...")`, ...) in potential GPU code
-    ],
-  )
-
-  #speaker-note[
-    - Ninja/Ccache
-    - String operations incompatible with GPU architecture due to much simpler core design
-  ]
-]
-
 == Improving Cache Locality
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #grid(columns: 2, column-gutter: 0.1em)[#figure(
-      image(height: 79%, "resources/imgs/memory_speed_comparison.gif"),
-    )][
+    caption: none,
+    image(height: 79%, "resources/imgs/memory_speed_comparison.gif"),
+  )][
     - Concepts from *Data-Oriented Design*@DOD #pause // programming paradigm that focuses on HOW data is laied out in memory and how it flows thorught the system
 
-    - *Reordering loops* and changing the order of the dimensions of the tensors #pause // Fortran is column major
+    - *Reordering loops* and changing the order of the dimensions of the tensors // Fortran is column major
 
     // These two lines of code alone represent 90% of the program runtime for a 2D elastic benchmark
-    #figure({
+    #figure(caption: none, {
       set text(.66em)
       ```f90
       do concurrent(l=1:n_diff_orders, k=1:n_diff_orders)
@@ -437,12 +381,8 @@
 == Replacing Inversions of Dense Matrices
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
-  When solving #alternatives(start: 1)[a][the] linear system #alternatives(start: 1)[$A X = B$][$AA_e U_e =SS_e -CC_e cal(R)_e Lambda$], $L U$ decomposition is
-  - *always faster* than the #alternatives(start: 2)[$A^(-1)$][$AA_e^(-1)$] form@DontInvertThatMatrix@WhyNotInvertMatrix@WhyLUbetterThanInverse #pause
+  When solving the linear system #alternatives[$A X = B$][$AA_e U_e =SS_e -CC_e cal(R)_e Lambda$], $L U$ decomposition is
+  - *always faster* than the #alternatives[$A^(-1)$][$AA_e^(-1)$] form@DontInvertThatMatrix@WhyNotInvertMatrix@WhyLUbetterThanInverse
   - *more accurate* for ill-conditioned matrices#only("2-")[@AccuracyAndStability[Section 14.1]] #pause
 
   Solve with *LAPACK*'s `*GETRF`/`*GETRS`, replace:#grid(columns: 2, column-gutter: 1fr)[
@@ -460,14 +400,13 @@
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
   #grid(columns: 2, align: horizon, column-gutter: -4em)[#figure(
-      image(width: 110%, "resources/imgs/paraview_summary.svg"),
-    )][
+    caption: none,
+    image(width: 110%, "resources/imgs/paraview_summary.svg"),
+  )][
     - Profiled using the TAU Performance System@TAU
     - Visualization with ParaProf
+    - Shown here, 8 MPI processes with 6 OpenMP threads each
   ]
 
   #speaker-note[
@@ -476,43 +415,16 @@
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-  // #grid(columns: 2, align: horizon, column-gutter: -4em)[#figure(
-  //     image(width: 110%, "resources/imgs/paraview_summary.svg"),
-  //   )][
-  //   - Profiled using the TAU Performance System@TAU
-  //   - Visualization with ParaProf
-  // ]][
-  // #if hide-appendinx {
-  //   place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  // }
   #figure(
+    caption: none,
     image(width: 100%, "resources/imgs/paraview_summary_cropped.png"),
   )
   For the bottom 5 bars we have, in order, from left to right:
-  #alternatives[
-    + #highlight(fill: blue.lighten(80%))[`hdg_build_quadrature_int_2D`]
-  ][
-    + `hdg_build_quadrature_int_2D`
-    + #highlight(fill: red.lighten(80%))[`hdg_build_quadrature_int_2D`]
-  ][
-    + `hdg_build_quadrature_int_2D`
-    + `hdg_build_quadrature_int_2D`
-    + #highlight(fill: purple.lighten(80%))[Overhead of TAU instrumentation]
-  ][
-    + `hdg_build_quadrature_int_2D`
-    + `hdg_build_quadrature_int_2D`
-    + Overhead of TAU instrumentation
-    + #highlight(fill: orange.lighten(80%))[LAPACK's `*GETRI` (matrix inverse)]
-  ][
-    + `hdg_build_quadrature_int_2D`
-    + `hdg_build_quadrature_int_2D`
-    + Overhead of TAU instrumentation
-    + LAPACK's `*GETRI` (matrix inverse)
-    + #highlight(fill: yellow.lighten(80%))[`hdg_build_Ainv_2D`]
-  ]
+  + #highlight(fill: blue.lighten(80%))[`hdg_build_quadrature_int_2D`]
+  + #highlight(fill: red.lighten(80%))[`hdg_build_quadrature_int_2D`]
+  + #highlight(fill: purple.lighten(80%))[Overhead of TAU instrumentation]
+  + #highlight(fill: orange.lighten(80%))[LAPACK's `*GETRI` (matrix inverse)]
+  + #highlight(fill: yellow.lighten(80%))[`hdg_build_Ainv_2D`]
 
   #speaker-note[
     Double due to weird behavior from TAU
@@ -521,33 +433,26 @@
 
 #slide[
   #grid(columns: 2, column-gutter: 1em)[
-    #if hide-appendinx {
-      place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-    }
     #grid(columns: 1, row-gutter: .1em)[#figure(
-        image(width: 365pt, "resources/imgs/model_plot.svg"),
-      )][#figure(
-        image(width: 365pt, "resources/imgs/real_part_plot.svg"),
-      )]
+      caption: none,
+      image(width: 365pt, "resources/imgs/model_plot.svg"),
+    )][#figure(
+      caption: none,
+      image(width: 365pt, "resources/imgs/real_part_plot.svg"),
+    )]
   ][\
     === Evaluation
 
-    - Marmousi2 2D elastic model@Marmousi2 #pause
+    - Marmousi2 2D elastic model@Marmousi2
     - 100K cells
-      - $cal(A) in CC^(n times n), n in [#num(1223240), #num(3058100)]$#pause // FLO: I don't understand
     - 169 sources
-      - $cal(B) in CC^(n times 169)$#pause
-    - frequency of #zi.Hz[7] #pause
+    - frequency of #zi.Hz[7]
     - 8 diff. configurations
       - polynomial in $[3, 9]$ + $frak(p)$-adaptivity
   ]
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #set text(size: .8em)
   #anotinv_diagrams(width: 24cm, height: 11.8cm)
   #uncover("2")[#place(
@@ -577,8 +482,9 @@
   show: lq.set-label(pad: 1em)
   show lq.selector(lq.label): set align(top + right)
   lq.diagram(
+    xlabel: [Time in seconds _(assembly only)_],
     width: 25.5cm,
-    height: 11.6cm,
+    height: 10cm,
     yaxis: (ticks: ((0.5, [#config]),), subticks: 0),
     ..for (branch_idx, branch_name) in branches.enumerate() {
       (
@@ -603,18 +509,10 @@
 }
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #horizontal-anotinv-loop("p9")
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #set text(size: .8em)
   #anotinv_diagrams(width: 24cm, height: 11.8cm)
   #place(
@@ -637,30 +535,22 @@
   )]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #horizontal-anotinv-loop("p2-9")
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #set table(inset: .6em)
 
   Looking at the generated assembly code
 
-  - $approx 30%$ reduction in instruction count with `MOV` and `ADD` type instructions decreasing in equal measure: *less data movement* #pause
+  - $approx 30%$ reduction in instruction count with `MOV` and `ADD` type instructions decreasing in equal measure: *less data movement*
+  #figure(caption: none, cache-branch-misses-table-figure())
 
   // - dot product for face integrals accounting for $approx$ *80%* of the *total program runtime* #pause
 
   - no improvements with *BLAS1* or *GEMM* operations
     - a higher level of parallelism is necessary #pause
 
-  #figure(cache-branch-misses-table-figure())
 ]
 
 #heading(
@@ -669,18 +559,20 @@
   context if in-outline.get() [NVHPC] else [Compiling HAWEN with the NVHPC Toolkit],
 )
 
-#slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
+#slide(repeat: 5)[
   === Challenges
 
-  Uncovered 3 compiler bugs in NVFortran + 1 in LLVM: #pause
-  - \#TPR37335#only("2-")[@TPR37335] #sym.arrow.l *deadlock* in compiler #pause
-  - \#TPR37469#only("3-")[@TPR37469] #sym.arrow.l *memory leak* in compiler-generated kernels #pause
-  - \#TPR37570#only("4-")[@TPR37570] #sym.arrow.l incorrect propagation of `managed` attribute in OpenMP #pause
-  - \#148884#only("5-")[@148884] #sym.arrow.l runtime failure of OpenMP code in MUMPS
+  Uncovered 3 compiler bugs in NVFortran + 1 in LLVM:
+  #only("2-")[- \#TPR37335@TPR37335 #sym.arrow.l *deadlock* in compiler]
+  #only("3-")[
+    - \#TPR37469@TPR37469 #sym.arrow.l *memory leak* in compiler-generated kernels
+  ]
+  #only("4-")[
+    - \#TPR37570@TPR37570 #sym.arrow.l incorrect propagation of `managed` attribute in OpenMP
+  ]
+  #only("5-")[
+    - \#148884@148884 #sym.arrow.l runtime failure of OpenMP code in MUMPS
+  ]
 
   #speaker-note[
     First two are quite severe
@@ -690,10 +582,6 @@
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   === Evaluation for `hdg_build_quadrature_int_2D`
 
   Acoustic case on PlaFRIM supercomputer
@@ -735,75 +623,62 @@
   context if in-outline.get() [cuDSS] else [Using a GPU Accelerated Sparse Solver],
 )
 
-#slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
+#slide(repeat: 3)[
   #grid(
     columns: 2,
     column-gutter: 1em,
-    figure(image(height: 62%, "resources/imgs/A_spy_plot.svg")),
+    figure(caption: none, image(height: 62%, "resources/imgs/A_spy_plot.svg")),
     [
       \
-      $cal(A) Lambda = cal(B)$ is very sparse, cannot rely on LAPACK #pause
+      $cal(A) Lambda = cal(B)$ is very sparse, cannot rely on LAPACK
 
-      / MUMPS: #only("2-")[@MUMPS] sparse #underline[direct] solver used by HAWEN
-        - NVFortran cannot currently compile it
-        - GPU version not yet public and relies on XKBlas#only("2-")[@XKBlas], not configured for the NVHPC Toolkit #pause
+      #only("2-")[
+        / MUMPS: @MUMPS sparse #underline[direct] solver used by HAWEN
+          - NVFortran cannot currently compile it
+          - GPU version not yet public and relies on XKBlas@XKBlas, not configured for the NVHPC Toolkit
+      ]
 
-      / cuDSS: sparse direct solver recently released by NVIDIA
-        - Natively supports GPUs
+      #only("3-")[
+        / cuDSS: sparse direct solver recently released by NVIDIA
+          - Natively supports GPUs
+      ]
     ],
   )
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #grid(columns: 2, column-gutter: 1em)[
-    #only("1-2")[#move(dx: -0pt, dy: 20pt, scale(
-        100%,
-        figure(image("resources/imgs/3dview.png")),
-      ))]
-    #only("3-")[#move(dx: -0pt, dy: 20pt, scale(
-        100%,
-        figure(image("resources/imgs/3dskeleton.png")),
-      ))]
+    #figure(caption: none, image("resources/imgs/3dskeleton.png"))
   ][
 
-    === Evaluation // FLO: *SPLIT LEFT IMAGE INT TWO WITH THE 3D ON TOP AND THE 2D YOU SHOND IN THE BEGGINING AT THE BOTTOM*
+    #set align(horizon)
 
-    - #box(block(breakable: false)[$2 times 2 times 2$]) meters cube #pause
-    - Homogeneous plane waves #pause
+    === Evaluation
+
+    - #box(block(breakable: false)[$2 times 2 times 2$]) meters cube
+    - Homogeneous plane waves
     - 100K cells, polynomial order 3
-      - $cal(A) in CC^(#num(2206490) times #num(2206490))$#pause
+      - $cal(A) in CC^(#num(2206490) times #num(2206490))$
     - 4 sources
-      - $cal(B) in CC^(#num(2206490) times 4)$#pause
+      - $cal(B) in CC^(#num(2206490) times 4)$
     - frequency of #mHz[2] #pause
 
     === Limitations
 
-    cuDSS implementation currently faulty at high ($> 7$) polynomial orders
+    cuDSS implementation at the time faulty at high ($> 7$) polynomial orders
   ]
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #align(bottom)[
-    - compared cuDSS `0.6.0` against MUMPS `5.8.0` on the Sirocco cluster #pause
+    - compared cuDSS `0.6.0` against MUMPS `5.8.0` on the Sirocco cluster
 
-    - 1 combination of MPI/OpenMP for cuDSS, several for MUMPS #pause
+    - 1 combination of MPI/OpenMP for cuDSS, several for MUMPS
 
     #set text(size: .8em)
     #cudss-v-mumps(
       width: 26cm,
-      height: 8.4cm,
+      height: 8cm,
       highlighted: false,
       presentation: true,
     )
@@ -811,17 +686,13 @@
 ]
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   #align(bottom)[
-    #figure(speedup-cudss-table(presentation: true))
+    #figure(caption: none, speedup-cudss-table(presentation: true))
 
     #set text(size: .8em)
     #cudss-v-mumps(
       width: 26cm,
-      height: 8.4cm,
+      height: 8cm,
       highlighted: true,
       presentation: true,
     )
@@ -835,25 +706,21 @@
 )
 
 #slide[
-  #if hide-appendinx {
-    place(dx: 660pt, dy: -80pt, box(width: 120pt, height: 30pt, fill: white))
-  }
-
   === Conclusions
 
-  - We improved the HAWEN software for forward wave problems #pause
+  - We improved the HAWEN software for forward wave problems
 
   - We started to take advantage of heterogenous systems in HAWEN #pause
 
   === Future Works
 
-  - Extend the work on GPU offloading  #pause
+  - Extend the work on GPU offloading
 
-  - GCC's & LLVM Flangs's support for GPU offloading through OpenMP and OpenACC #pause
+  - GCC's & LLVM Flangs's support for GPU offloading through OpenMP and OpenACC
 
-  - Reduce memory usage #pause
+  - Reduce memory usage
 
-  - Take advantage of the asynchronicity of GPU code #pause
+  - Take advantage of the asynchronicity of GPU code
 
   - Explore computation in lower precisions
 ]
@@ -879,6 +746,7 @@
 
   #set text(size: .78em)
   #figure(
+    caption: none,
     clusters(presentation: true),
   )
 ]
@@ -975,6 +843,45 @@
   / Galerkin Methods: approximate the solution itself by expressing it as a combination of basis functions and ensuring that the equation holds on average across the whole domain.
 ]
 
+
+== Preliminary Work
+
+#slide[
+  #grid(
+    columns: 2,
+    column-gutter: 1em,
+    [#figure(
+      supplement: none,
+      numbering: none,
+      image("resources/imgs/icons/cmake.png"),
+      caption: [#set text(size: .9em, fill: gray)
+        Image courtesy of \ https://earthly.dev/blog/cmake-vs-make-diff/],
+    )],
+    [
+      === CMake
+      // - Modernizing HAWEN's build system #pause
+      // - Simplified to a single library #pause
+      - Fixes for *parallel compilation*, simplified the software to a single library #pause
+      // - Integration with *Ninja* and *Ccache* #pause
+      - *Declarative dependency management*
+        - Explicit tested dependency versions
+        - Ensuring build reproducibility
+        - Better portability #pause // with fetch content
+
+      === Others
+
+      // - Integrated a *Unit Testing* framework #pause
+      - Fixes for non-standard precision kinds #pause // to ensure compatibility acrosso compilers
+      - *Eliminating string operations* (`trim`, `adjustl`, `select("...")`, ...) in potential GPU code
+    ],
+  )
+
+  #speaker-note[
+    - Ninja/Ccache
+    - String operations incompatible with GPU architecture due to much simpler core design
+  ]
+]
+
 #slide[
   === Working with NVHPC
 
@@ -1016,6 +923,7 @@
 #slide[
   #grid(columns: (1.6fr, 1fr), column-gutter: 1em)[
     #figure(
+      caption: none,
       kind: raw,
       {
         set text(size: .78em)

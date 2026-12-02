@@ -42,3 +42,14 @@ Poppler is outside `PATH`.
 The migrated thesis has 75 pages, matching the submission. All 32 numbered
 captions remain on their original pages. Minor equation and paragraph layout
 changes remain with the newer typesetting engine.
+
+## Defense presentation
+
+Install Atkinson Hyperlegible Next and Lete Sans Math, then build the slide PDF
+with Typst 0.15.1 and Touying 0.8.0:
+
+```sh
+typst compile presentation.typ presentation.pdf
+```
+
+The PDF includes each incremental reveal as a page, followed by the bonus slides.

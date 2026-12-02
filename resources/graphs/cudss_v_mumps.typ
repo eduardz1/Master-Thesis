@@ -98,7 +98,7 @@
   }
 
   lq.diagram(
-    xlabel: if presentation { none } else [Time in seconds],
+    xlabel: if presentation [Time in seconds _(solve only)_] else [Time in seconds],
     margin: (right: 25%, rest: 6%),
     width: width,
     height: height,
